@@ -61,7 +61,7 @@ export default function Navbar({ onMobileMenuToggle, mobileMenuOpen }) {
   };
 
   const refreshNotifications = async () => {
-    if (!user) {
+    if (!user || localStorage.getItem('hydrogrid_token') === 'demo-offline-token') {
       setUnreadCount(0);
       setAlerts([]);
       return;

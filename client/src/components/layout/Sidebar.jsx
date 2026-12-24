@@ -44,7 +44,7 @@ export default function Sidebar() {
     aside: 'border-white/[0.06] light:border-black/[0.06]',
     sectionBorder: 'border-white/[0.06] light:border-black/[0.06]',
     subtitle: 'text-zinc-600',
-    inactiveLink: 'text-zinc-500 hover:text-primary-500 hover:bg-white/[0.04] light:hover:bg-black/[0.03]',
+    inactiveLink: 'text-zinc-400 hover:text-[#00E87A] hover:bg-white/[0.04] light:hover:bg-black/[0.03]',
     adminLabel: 'text-zinc-600',
     userName: 'text-hi',
     userEmail: 'text-mid',
@@ -93,17 +93,17 @@ export default function Sidebar() {
             key={item.path}
             to={item.path}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
+              `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group border
                ${isActive
-                 ? 'text-white bg-primary-500 shadow-lg shadow-primary-500/20'
-                 : cls.inactiveLink
+                 ? 'text-[#00E87A] bg-[#00E87A]/12 border-[#00E87A]/25 shadow-lg shadow-[#00E87A]/10'
+                 : `${cls.inactiveLink} border-transparent`
                }`
             }
           >
             {({ isActive }) => (
               <>
                 <div className="relative flex-shrink-0">
-                  <item.icon className={`w-5 h-5 ${isActive ? 'text-primary-400' : ''}`} />
+                  <item.icon className={`w-5 h-5 ${isActive ? 'text-[#00E87A]' : ''}`} />
                   {isActive && (
                     <motion.div
                       layoutId="activeIndicator"
@@ -118,7 +118,7 @@ export default function Sidebar() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      className={`text-sm font-medium whitespace-nowrap ${isActive ? 'text-white' : ''}`}
+                      className={`text-sm font-medium whitespace-nowrap ${isActive ? 'text-[#00E87A]' : ''}`}
                     >
                       {t[item.labelKey] || item.labelKey}
                     </motion.span>

@@ -68,7 +68,8 @@ export default function LoginPage() {
       console.log('🔐 Starting login process...');
       const result = await login({ email, password });
       console.log('✅ Login result:', result);
-      
+
+      if (result) {
         setTimeout(() => {
           if (result.role === 'admin') {
             console.log('🛡️ Admin logged in, redirecting to admin panel');
@@ -187,7 +188,9 @@ export default function LoginPage() {
                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                 <input
                   id="login-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
@@ -203,7 +206,9 @@ export default function LoginPage() {
                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                 <input
                   id="login-password"
+                  name="password"
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
@@ -221,8 +226,10 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-400 mb-2">State (for data training)</label>
+              <label htmlFor="login-state" className="block text-sm font-medium text-zinc-400 mb-2">State (for data training)</label>
               <select
+                id="login-state"
+                name="state"
                 value={state}
                 onChange={(e) => setState(e.target.value)}
                 className="input-field w-full text-white"

@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 import CountUp from 'react-countup';
 import { TrendingUp, TrendingDown as TrendDown } from 'lucide-react';
@@ -50,7 +51,7 @@ const COLOR_META = {
   },
 };
 
-export default function StatCard({ title, value, suffix = '', prefix = '', trend, icon: Icon, color = 'blue', decimals = 0, delay = 0 }) {
+export default memo(function StatCard({ title, value, suffix = '', prefix = '', trend, icon: Icon, color = 'blue', decimals = 0, delay = 0 }) {
   const meta = COLOR_META[color] || COLOR_META.blue;
   const trendUp = trend !== undefined && trend >= 0;
 
@@ -108,4 +109,4 @@ export default function StatCard({ title, value, suffix = '', prefix = '', trend
       )}
     </motion.div>
   );
-}
+});

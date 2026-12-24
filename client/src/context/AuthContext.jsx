@@ -153,11 +153,30 @@ export function AuthProvider({ children }) {
       console.error('❌ Error status:', error.response?.status);
       console.error('❌ Error message:', error.message);
 
+      // Allow built-in demo accounts to work offline when backend is unreachable
+      if (!error.response && (normalizedEmail === 'demo@hydrogrid.com' || normalizedEmail === 'anantyash21@gmail.com')) {
+        const isAdminDemo = normalizedEmail === 'anantyash21@gmail.com';
+        const demoUser = {
+          _id: isAdminDemo ? 'demo-admin' : 'demo-user',
+          name: isAdminDemo ? 'Anant Gupta' : 'Demo User',
+          email: normalizedEmail,
+          role: isAdminDemo ? 'admin' : 'user',
+          state: isAdminDemo ? 'Maharashtra' : 'Delhi',
+          settings: { notifications: true },
+          badges: [],
+          createdAt: new Date().toISOString(),
+        };
+        const demoToken = 'demo-offline-token';
+        localStorage.setItem('hydrogrid_token', demoToken);
+        localStorage.setItem('hydrogrid_user', JSON.stringify(demoUser));
+        localStorage.setItem('hydrogrid_last_email', normalizedEmail);
+        setToken(demoToken);
+        setUser(demoUser);
+        return demoUser;
+      }
+
       // Clear auth state on failed login
       clearSession();
-
-      // For login, we should NOT fall back to demo storage
-      // If the backend is unavailable, the user should know about it
       throw error;
     }
   }, [clearSession]);

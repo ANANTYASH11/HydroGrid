@@ -30,15 +30,21 @@ export default function SignupPage() {
     'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'
   ];
 
-  // Calculate password strength and validation
-  const passwordValidation = pas
-  const getPasswordStrength = (pwd) => {
-    let score = 0;
-    if (pwd.length >= 6) score++;
-    if (pwd.length >= 8) score++;
-    if (/[A-Z]/.test(pwd)) score++;
-    if (/[0-9]/.test(pwd)) score++;
-    if (/[^A-Za-z0-9]/.test(pwd)) score++;
+  const strength = [
+    password.length >= 6,
+    password.length >= 8,
+    /[A-Z]/.test(password),
+    /[0-9]/.test(password),
+    /[^A-Za-z0-9]/.test(password),
+  ].filter(Boolean).length;
+  const strengthLabels = ['', 'Weak', 'Fair', 'Good', 'Strong', 'Very strong'];
+  const strengthColors = ['', 'bg-red-500', 'bg-amber-500', 'bg-yellow-400', 'bg-emerald-400', 'bg-emerald-500'];
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+
     if (password.length < 6) {
       setError('Password must be at least 6 characters');
       setLoading(false);
@@ -48,21 +54,12 @@ export default function SignupPage() {
     try {
       await register({ name, email, password, state });
       if (state) localStorage.setItem('hydrogrid_last_state', state);
-      // Small delay to ensure auth state updates
       setTimeout(() => {
         navigate('/dashboard');
       }, 100);
     } catch (err) {
       const serverMessage = err.response?.data?.message || err.message || 'Registration failed. Please try again.';
-      setError(
-        serverMessage.includes('Email already registered')
-          ? 'That email is already registered. Please sign in instead.'
-          : serverMessage
-      );atch (err) {
-      const serverMessage = err.response?.data?.message || err.message || 'Registration failed. Please try again.';
       const serverErrors = err.response?.data?.errors || [];
-      
-      // Display first error from server, or full message
       if (serverErrors.length > 0) {
         setError(serverErrors[0]);
       } else if (serverMessage.includes('Email already registered')) {
@@ -172,12 +169,13 @@ export default function SignupPage() {
                   <p className="text-xs text-zinc-500">
                     Password strength: <span className="font-medium">{strengthLabels[strength]}</span>
                   </p>
-                </className="bg-green-500/10 border border-green-500/20 rounded-lg p-3 flex items-center gap-2">
+                  {strength >= 4 && (
+                    <div className="mt-2 bg-green-500/10 border border-green-500/20 rounded-lg p-3 flex items-center gap-2">
                       <CheckCircle className="w-4 h-4 text-green-400" />
                       <p className="text-xs font-medium text-green-400">Strong password!</p>
                     </div>
                   )}
-                </motion.div>
+                </div>
               )}
             </div>
 
@@ -200,7 +198,7 @@ export default function SignupPage() {
 
             <button
               type="submit"
-              disabled={loading || !name || !email || !isPasswordValid || !state}
+              disabled={loading || !name || !email || password.length < 6 || !state}
               className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               {loading ? (
@@ -241,8 +239,8 @@ export default function SignupPage() {
               'Real-time anomaly detection',
               'Detailed cost analysis & reports',
               'Carbon footprint tracking',
-              'Gamification wit}
-              className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50
+              'Gamification with badges & leaderboard',
+            ].map((benefit, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, x: 20 }}
